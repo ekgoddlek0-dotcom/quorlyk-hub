@@ -5,6 +5,17 @@ var PAY = {bank: {name: "기업은행", no: "54704163401018", holder: "윤민호
 function oid(){var d=new Date(),p=function(n){return String(n).padStart(2,"0")};
   return "Q"+String(d.getFullYear()).slice(2)+p(d.getMonth()+1)+p(d.getDate())+p(d.getHours())+p(d.getMinutes())+Math.random().toString(36).slice(2,5).toUpperCase()}
 function won(n){return Number(n).toLocaleString("ko-KR")+"원"}
+function tab(name){document.querySelectorAll("[data-tab]").forEach(function(b){b.setAttribute("aria-selected",b.dataset.tab===name)});
+  document.querySelectorAll(".panel").forEach(function(p){p.classList.toggle("on",p.id==="panel-"+name)})}
+document.addEventListener("click",function(e){
+  var t=e.target.closest("[data-tab],[data-open],button.copy,.prev button");if(!t)return;
+  if(t.dataset.tab)tab(t.dataset.tab);
+  if(t.dataset.open){e.preventDefault();tab(t.dataset.open);document.getElementById("order").scrollIntoView({behavior:"smooth"})}
+  if(t.matches("button.copy")){var x=t.closest(".panel").querySelector("pre.mail").textContent;
+    navigator.clipboard.writeText(x).then(function(){t.textContent="복사했어요 — 메일에 붙여넣어 보내 주세요"})}
+  if(t.matches(".prev button")){var lb=document.getElementById("lb");lb.querySelector("img").src=t.querySelector("img").src;
+    lb.querySelector("img").alt=t.querySelector("img").alt;lb.showModal()}
+});
 document.querySelectorAll("form.order").forEach(function(f){
   f.addEventListener("submit",function(e){
     e.preventDefault();
@@ -14,16 +25,14 @@ document.querySelectorAll("form.order").forEach(function(f){
     lines.push("결제: "+(amt?"계좌이체":"무료"),"","(이 줄 위 내용은 지우지 말고 보내 주세요"+(kind==="엑셀"?" — 엑셀/CSV 파일을 이 메일에 첨부해 주세요":"")+")");
     var subj="[쿼릭 자체주문] "+id+" "+kind+" "+(amt?won(amt):"무료");
     var body=lines.join("\n");
-    var box=f.closest("section").querySelector(".bank");
+    var box=f.closest(".panel").querySelector(".bank");
     box.querySelector(".oid").textContent=id;
     box.querySelector(".amt").textContent=amt?won(amt):"무료";
-    box.querySelector(".pay").style.display=amt?"block":"none";
+    var pay=box.querySelector(".pay");if(pay)pay.style.display=amt?"block":"none";
     box.querySelector("pre.mail").textContent="받는 주소: "+MAIL+"\n제목: "+subj+"\n\n"+body;
     if(amt){box.querySelector(".bno").textContent=PAY.bank.name+" "+PAY.bank.no;box.querySelector(".bh").textContent=PAY.bank.holder;
       box.querySelector(".dep").textContent=(fd.get("이름")||"")+" (주문자 이름 그대로)"}
-    box.classList.add("on");box.scrollIntoView({behavior:"smooth"});
+    box.classList.add("on");box.scrollIntoView({behavior:"smooth",block:"center"});
     location.href="mailto:"+MAIL+"?subject="+encodeURIComponent(subj)+"&body="+encodeURIComponent(body);
   });
 });
-document.addEventListener("click",function(e){if(e.target.matches("button.copy")){var t=e.target.parentNode.querySelector("pre.mail").textContent;
-  navigator.clipboard.writeText(t).then(function(){e.target.textContent="복사했어요 — 메일에 붙여넣어 보내 주세요"})}});
