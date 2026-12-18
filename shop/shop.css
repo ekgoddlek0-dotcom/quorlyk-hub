@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;800&display=swap");
 @import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
 /* 12-18 프리미엄 개편: 사주 = 미드나잇 네이비 + 금, 엑셀 = 다크 + 주황. 한 장 = 한 화면, 폼은 탭 하나씩 */
 .t-saju{--bg:#0e1320;--bg2:#151c2e;--card:#1a2236;--line:#2b3550;--ink:#eef0f6;--mute:#a3aac0;--a:#d4af37;--a-ink:#0e1320;--bad:#e2725b;--ok:#6fcf97}
@@ -78,3 +79,37 @@ footer{padding:40px 0 90px;font-size:14px;color:var(--mute)}footer a{color:var(-
  .tabs{display:flex}.tabs button{flex:1;padding:10px 8px;font-size:15px}.acts .btn{width:100%}.price b{font-size:38px}
  .hero{min-height:auto;padding:40px 0 56px}.ba th,.ba td{padding:9px 8px;font-size:14px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* 12-18 2차: 명조 제목·금 그라데이션·입체 견본·엑셀 목업 */
+.t-saju h1,.t-saju h2,.t-saju .card h3{font-family:"Noto Serif KR",serif;letter-spacing:-.02em}
+.t-saju{--gold:linear-gradient(135deg,#f3dc8a 0%,#d4af37 45%,#a8821e 100%)}
+.t-saju .btn:not(.line){background:var(--gold);border:0;box-shadow:0 8px 24px rgba(212,175,55,.25)}
+.t-saju .tabs button[aria-selected=true]{background:var(--gold)}
+.t-saju .hero{background:radial-gradient(900px 500px at 80% 30%,rgba(212,175,55,.16),transparent 60%),radial-gradient(700px 400px at 0% 100%,rgba(64,90,160,.18),transparent 60%),var(--bg)}
+.stack{position:relative;justify-self:center;width:100%;max-width:470px;aspect-ratio:1/1.08;padding:22px;border-radius:22px;background:linear-gradient(160deg,#1c2640,#0b101c);border:1px solid rgba(212,175,55,.45);box-shadow:inset 0 0 0 6px rgba(212,175,55,.06),0 40px 90px rgba(0,0,0,.55)}
+.stack img{position:absolute;width:58%;border-radius:6px;border:1px solid rgba(212,175,55,.35);box-shadow:0 18px 40px rgba(0,0,0,.5);background:#fff}
+.stack img:nth-child(1){left:7%;top:7%}
+.stack img:nth-child(2){left:22%;top:16%;z-index:2}
+.stack img:nth-child(3){right:7%;top:25%;z-index:3}
+.stack .seal{position:absolute;left:7%;bottom:6%;z-index:4;background:var(--gold);color:#0e1320;font-weight:800;border-radius:12px;padding:10px 16px;font-size:15px;line-height:1.3}
+.stack .seal b{display:block;font-size:22px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
+.ico{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;margin-bottom:14px;font:800 20px/1 "Noto Serif KR",serif;color:#0e1320;background:var(--gold)}
+.card .pg{float:right;font-size:13px;color:var(--a);border:1px solid color-mix(in srgb,var(--a) 50%,transparent);border-radius:999px;padding:2px 10px}
+/* 엑셀 첫 화면 2단 + 목업 */
+.hero2{display:grid;grid-template-columns:1fr 1.05fr;gap:48px;align-items:center}
+.errs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:26px;max-width:520px}
+.err{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-weight:700;font-size:15px}
+.err i{font-style:normal;width:26px;height:26px;border-radius:7px;display:grid;place-items:center;background:color-mix(in srgb,var(--bad) 22%,transparent);color:var(--bad);font-size:14px;flex:none}
+.sheet{background:#fff;color:#222;border-radius:14px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.55),0 0 0 1px #34343b;font-size:13.5px}
+.sheet .bar{background:#1f7a46;color:#fff;padding:9px 14px;font-weight:700;display:flex;justify-content:space-between}
+.sheet .bar span{opacity:.85;font-weight:500}
+.sheet table{width:100%;border-collapse:collapse}
+.sheet th{background:#f1f3f4;color:#555;font-weight:600;padding:7px 8px;border:1px solid #e0e0e0;text-align:left}
+.sheet td{padding:7px 8px;border:1px solid #e6e6e6;white-space:nowrap}
+.sheet td.x{background:#fde2df;color:#b3261e;font-weight:800;box-shadow:inset 0 0 0 2px #e5534b}
+.sheet td.y{background:#fff4cc;color:#7a5b00;font-weight:700}
+.sheet .foot{display:flex;gap:8px;flex-wrap:wrap;padding:10px 12px;background:#fafafa;border-top:1px solid #e6e6e6}
+.sheet .foot b{background:#fde2df;color:#b3261e;border-radius:999px;padding:3px 10px;font-size:12px}
+.sheet .foot b.ok{background:#dff5e8;color:#1f7a46}
+@media(max-width:880px){.hero2{grid-template-columns:1fr}.grid3{grid-template-columns:1fr 1fr}.stack{max-width:360px}}
+@media(max-width:560px){.grid3{grid-template-columns:1fr}.errs{grid-template-columns:1fr 1fr}.err{font-size:14px;padding:10px}.sheet{font-size:12px}.sheet td,.sheet th{padding:6px 5px}.sheet .hide{display:none}}

@@ -2,15 +2,28 @@
 <title>셀러 상품 등록 엑셀 오류 점검 — 첫 거래 9,900원 | 쿼릭</title>
 <meta name="description" content="상품 등록 엑셀의 가격 충돌·중복·빈칸·0원·음수 재고를 찾아 빨갛게 표시한 정리본. 첫 거래 특가 9,900원, 무료 5줄 점검 먼저.">
 <meta property="og:title" content="셀러 상품 등록 엑셀 오류 점검 — 첫 거래 9,900원"><meta name="theme-color" content="#17171a">
-<link rel="stylesheet" href="shop.css?v=4"></head><body class="t-excel">
+<link rel="stylesheet" href="shop.css?v=5"></head><body class="t-excel">
 <header class="top"><div class="wrap"><a class="logo" href="../">쿼릭 <b>엑셀 점검</b></a><a class="btn" href="#order" data-open="paid">9,900원 주문</a></div></header>
 <main>
-<section class="hero"><div class="wrap">
+<section class="hero"><div class="wrap hero2">
+<div>
 <span class="badge">첫 거래 특가 · 정가 19,000원</span>
 <h1>잘못된 옵션 가격 1줄로<br>10만 원 손해 보기 전에,<br><em>9,900원으로 막으세요</em></h1>
-<p class="banner">같은 상품·옵션에 가격이 두 개, 0원, 음수 재고, 빈 필수값, 똑같은 행 — 스토어에 올리기 전에 찾아서 빨갛게 표시해 드려요.</p>
+<p class="lead">스토어에 올리기 전에 상품 등록 엑셀의 오류 칸을 찾아 빨갛게 표시하고, 원본은 그대로 둔 채 정리본을 따로 보내 드려요.</p>
 <div class="acts"><a class="btn" href="#order" data-open="paid">정리본 9,900원 주문</a><a class="btn line" href="#order" data-open="free">무료 5줄 점검 먼저</a></div>
-<div class="stats"><div class="stat"><b>9,900원</b><span>500행 첫 거래 특가</span></div><div class="stat"><b>무료</b><span>5줄 점검 먼저</span></div><div class="stat"><b>0%</b><span>원본 손상 — 정리본은 따로</span></div></div>
+<div class="errs"><div class="err"><i>₩</i>가격 불일치</div><div class="err"><i>−</i>음수 재고</div><div class="err"><i>!</i>빈 필수값</div><div class="err"><i>⧉</i>중복 상품</div></div>
+</div>
+<div class="sheet" role="img" aria-label="엑셀 점검 결과 화면 예시: 오류 칸이 빨갛게 표시됨">
+<div class="bar">상품등록_정리본.xlsx <span>검토내역 포함</span></div>
+<table><tr><th>행</th><th>상품명</th><th>옵션</th><th>판매가</th><th>재고</th><th class="hide">카테고리</th></tr>
+<tr><td>5</td><td>데일리 머그컵 04</td><td>화이트</td><td class="x">13,300</td><td>14</td><td class="hide">주방</td></tr>
+<tr><td>28</td><td>데일리 머그컵 03</td><td>블랙</td><td class="y">12,900</td><td>5</td><td class="hide">주방</td></tr>
+<tr><td>29</td><td>데일리 머그컵 04</td><td>화이트</td><td class="x">9,900</td><td>3</td><td class="hide">주방</td></tr>
+<tr><td>30</td><td>보온 텀블러</td><td class="x"></td><td class="x">0</td><td class="x">-2</td><td class="hide x"></td></tr>
+<tr><td>31</td><td class="x">데일리 머그컵 05</td><td class="x">화이트</td><td class="x">13,400</td><td class="x">15</td><td class="hide x">주방</td></tr>
+</table>
+<div class="foot"><b>가격 충돌 2</b><b>빈칸 2</b><b>음수 재고 1</b><b>중복 행 1</b><b class="ok">표기 자동 정리 1</b></div>
+</div>
 </div></section>
 
 <section><div class="wrap">
@@ -72,4 +85,4 @@
 </div></section>
 </main>
 <footer><div class="wrap">상호 쿼릭 · 대표 윤민호 · 사업자등록번호 866-10-03406 · 문의 moveworksai@daum.net · <a href="../">쿼릭 허브</a> · <a href="saju.html">2027 신년 사주 분석서</a></div></footer>
-<script src="shop.js?v=4"></script></body></html>
+<script src="shop.js?v=5"></script></body></html>
