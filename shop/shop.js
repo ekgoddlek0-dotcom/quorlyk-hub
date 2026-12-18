@@ -22,7 +22,7 @@ document.querySelectorAll("form.order").forEach(function(f){
     var fd=new FormData(f),id=oid(),kind=f.dataset.kind,plan=fd.get("plan")||"",amt=Number((plan.split("|")[1])||0);
     var lines=["주문번호: "+id,"상품: "+kind,"구성: "+plan.split("|")[0],"금액: "+amt];
     fd.forEach(function(v,k){if(k!=="plan"&&k!=="agree")lines.push(k+": "+v)});
-    lines.push("결제: "+(amt?"계좌이체":"무료"),"","(이 줄 위 내용은 지우지 말고 보내 주세요"+(kind==="엑셀"?" — 엑셀/CSV 파일을 이 메일에 첨부해 주세요":"")+")");
+    lines.push("결제: "+(amt?"계좌이체":"무료"),"","(이 줄 위 내용은 지우지 말고 보내 주세요"+({"엑셀":" — 엑셀/CSV 파일을 이 메일에 첨부해 주세요","상세":" — 주소가 안 열리는 상품이면 상세 설명 캡처를 첨부해 주세요","쇼츠":" — 영상 공유 링크가 열리는지 한 번 확인해 주세요"}[kind]||"")+")");
     var subj="[쿼릭 자체주문] "+id+" "+kind+" "+(amt?won(amt):"무료");
     var body=lines.join("\n");
     var box=f.closest(".panel").querySelector(".bank");
