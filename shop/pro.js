@@ -24,4 +24,34 @@ var phs=document.querySelectorAll(".s-ph"),segs=document.querySelectorAll(".s-lo
 if(phs.length){var j=0,show=function(n){[phs,segs,wires,lines].forEach(function(L){L.forEach(function(x,i){x.classList.toggle("on",i===n)})})};
   show(0);if(!still)setInterval(function(){j=(j+1)%phs.length;show(j)},3000);
   phs.forEach(function(p,i){p.addEventListener("mouseenter",function(){show(i);j=i})})}
+// 가격 칩 → 주문서 구성 미리 고르기 (12-19 kits·report)
+document.querySelectorAll("[data-plan]").forEach(function(a){a.addEventListener("click",function(){
+  var r=document.querySelector('input[name=plan][value="'+a.dataset.plan+'"]');if(r)r.checked=true})});
+var won=function(n){return Math.round(n).toLocaleString("ko-KR")},R=function(x){return x>=0?Math.floor(x+.5):-Math.floor(-x+.5)},id=function(i){return document.getElementById(i)};
+// 4. 키트: 엑셀 상품계산 L열과 같은 식 (매입 7,800 · 택배 3,000 · 포장 300, 일반과세)
+var kp=id("kp");
+if(kp){var ka=id("ka"),rate=.055;
+  var calc=function(){var p=+kp.value,ad=+ka.value,fee=R(p*rate),tax=R((p-7800-3000-300)/11),pro=p-fee-tax-7800-3000-300-ad;
+    id("kpv").textContent=won(p);id("kav").textContent=won(ad);id("kfee").textContent=won(fee);id("ktax").textContent=won(tax);
+    id("kpro").textContent=won(pro);id("kpro").classList.toggle("neg",pro<0);id("kmr").textContent=(pro/p*100).toFixed(1)+"%";id("klim").textContent=won(pro+ad);
+    id("krt").textContent=(rate*100).toFixed(1)+"%"};
+  [kp,ka].forEach(function(x){x.addEventListener("input",calc)});
+  document.querySelectorAll("[data-rate]").forEach(function(b){b.addEventListener("click",function(){rate=+b.dataset.rate;
+    document.querySelectorAll("[data-rate]").forEach(function(c){c.setAttribute("aria-pressed",String(c===b))});calc()})});
+  calc();
+  if(!still){var seq=[19900,24900,15900,19900],q=0,hand=false;[kp,ka].forEach(function(x){x.addEventListener("pointerdown",function(){hand=true})});
+    setInterval(function(){if(hand)return;q=(q+1)%seq.length;kp.value=seq[q];calc()},2600)}}
+// 5. 리포트: 견본 조건 3개 — 진단리포트.py demo 가 심은 엔진 실제 결과
+var rd=id("rdata"),list=id("rlist");
+if(rd&&list){var D=JSON.parse(rd.textContent||"[]"),cur=0,wi=0,hand2=false,cls={"가능성 높음":"h","조건 확인 필요":"m"};
+  var why=function(i){var it=D[cur].items[i];if(!it)return;wi=i;id("rwn").textContent=it.name;id("rwt").textContent=it.why;id("rww").textContent="신청 · "+it.when;
+    list.querySelectorAll("li").forEach(function(li,k){li.classList.toggle("on",k===i)})};
+  var show=function(n){cur=n;var d=D[n];if(!d)return;id("rprof").textContent=d.prof;
+    ["rh","rm","rl"].forEach(function(x,k){id(x).textContent=d.n[k]});
+    list.innerHTML=d.items.map(function(it,i){return '<li data-i="'+i+'"><span class="tg '+cls[it.level]+'">'+it.level+'</span><b>'+it.name+'</b><span class="mn">'+it.money+'</span></li>'}).join("");
+    document.querySelectorAll("[data-p]").forEach(function(b){b.setAttribute("aria-pressed",String(+b.dataset.p===n))});why(0)};
+  list.addEventListener("click",function(e){var li=e.target.closest("li");if(li){hand2=true;why(+li.dataset.i)}});
+  document.querySelectorAll("[data-p]").forEach(function(b){b.addEventListener("click",function(){hand2=true;show(+b.dataset.p)})});
+  show(0);
+  if(!still)setInterval(function(){if(hand2)return;if(wi+1<Math.min(D[cur].items.length,4))why(wi+1);else show((cur+1)%D.length)},2400)}
 })();

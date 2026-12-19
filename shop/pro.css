@@ -161,3 +161,65 @@
 @media(max-width:560px){.top .btn{min-height:40px;padding:8px 14px;font-size:14px}.t-local .stage{min-height:0}.l-flow{width:auto}.d-page{height:340px}}
 .pane h4 .mono,.d-rep .t .mono{font-family:inherit;letter-spacing:0}
 .l-draft{top:236px}
+/* ===== 12-19 즉시결제 3대축: 업무 키트(t-kits) · 지원금 리포트(t-report) ===== */
+.t-kits{--bg:#eef2ec;--bg2:#e2e9e0;--card:#fbfdfa;--line:#cdd8cb;--ink:#122017;--mute:#56645a;--a:#1f6f43;--a-ink:#fff;--bad:#c2410c;--ok:#1f6f43;--glass:rgba(251,253,250,.74);--shadow:0 1px 0 rgba(18,32,23,.05),0 18px 40px -18px rgba(18,32,23,.3),0 40px 90px -40px rgba(18,32,23,.25)}
+.t-report{--bg:#0c1b2e;--bg2:#12243b;--card:#132a44;--line:#24405f;--ink:#eef3fa;--mute:#9db0c7;--a:#f2b544;--a-ink:#1a1206;--bad:#ff8a6b;--ok:#3ecf8e;--glass:rgba(19,42,68,.74);--shadow:0 1px 0 rgba(255,255,255,.05) inset,0 24px 60px -24px rgba(0,0,0,.75)}
+.t-report h1,.t-report h2{font-family:"Noto Serif KR",serif;font-weight:800;letter-spacing:-.04em}
+.t-kits h1{letter-spacing:-.045em}
+.t-kits .hero{background:radial-gradient(900px 520px at 86% 6%,rgba(31,111,67,.13),transparent 60%),linear-gradient(var(--bg),var(--bg))}
+.t-report .hero{background:radial-gradient(900px 560px at 84% 8%,rgba(242,181,68,.14),transparent 60%),radial-gradient(700px 420px at 0% 100%,rgba(62,207,142,.07),transparent 60%)}
+.t-kits .tiers,.t-report .tiers{grid-template-columns:repeat(2,1fr)}
+/* 키트 무대 */
+.k-sheet{left:0;top:0;right:96px;padding-bottom:14px}
+.k-fx{display:flex;gap:10px;align-items:center;padding:8px 14px;border-bottom:1px solid var(--line);font-size:12px}
+.k-fx b{min-width:34px;padding:2px 6px;border:1px solid var(--line);border-radius:5px;text-align:center;background:var(--bg2)}
+.k-fx code{font:12px/1.4 ui-monospace,Consolas,monospace;color:var(--a);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.k-grid{width:100%;border-collapse:collapse;font-size:13.5px}
+.k-grid th{font-size:11.5px;color:var(--mute);text-align:left;font-weight:700;padding:8px 14px;border-bottom:1px solid var(--line);background:var(--bg2)}
+.k-grid td{padding:8px 14px;border-bottom:1px solid var(--line)}.k-grid .r{text-align:right}
+.k-grid td.m{color:var(--mute);font-size:12.5px}.k-grid small{color:var(--mute);font-weight:400}
+.k-grid td.in{background:#fff4c9;color:#3d3000;font-weight:700}
+.k-in{width:100%;accent-color:var(--a)}
+.k-out{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:10px;padding:14px 14px 0}
+.k-out div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg)}
+.k-out small{display:block;font-size:11.5px;color:var(--mute);font-weight:700}
+.k-out b{font-size:20px;letter-spacing:-.02em}.k-out div:first-child b{font-size:26px;color:var(--a)}.k-out b.neg{color:var(--bad)}
+.k-ch{margin:12px 14px 0}
+.k-dash{right:0;bottom:0;width:282px;padding:16px}
+.k-dash .t{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mute);font-weight:700}
+.k-kpi{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.k-kpi small{display:block;font-size:11px;color:var(--mute)}.k-kpi b{font-size:19px}.k-kpi b.a{color:var(--a)}
+.k-sub{margin:4px 0 6px;font-size:13px}
+.k-late{list-style:none;margin:0;padding:0;font-size:13px}
+.k-late li{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+.k-late .m{color:var(--mute);font-size:12px}.k-late em{font-style:normal;font-size:11px;font-weight:800;color:#fff;background:var(--bad);border-radius:5px;padding:2px 7px}
+.t-kits .stage{min-height:650px}
+.k-shots{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.k-shots figure{margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.k-shots img{display:block;width:100%;height:auto}.k-shots figcaption{padding:10px 14px;font-size:13px;color:var(--mute);font-weight:700}
+/* 리포트 무대 */
+.r-doc{left:0;top:0;right:110px;padding-bottom:12px}
+.r-prof{padding:12px 16px 0;font-size:12.5px;color:var(--mute);font-weight:700;min-height:32px}
+.r-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px 16px}
+.r-sum div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg2)}
+.r-sum b{display:block;font-size:26px;line-height:1.1}.r-sum small{font-size:11.5px;color:var(--mute)}
+.r-sum .h b{color:var(--ok)}.r-sum .m b{color:var(--a)}.r-sum .l b{color:var(--mute)}
+.r-list{list-style:none;margin:0;padding:0 16px;min-height:200px}
+.r-list li{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:8px 10px;border:1px solid transparent;border-radius:10px;font-size:13.5px;cursor:pointer;transition:background .25s,border-color .25s}
+.r-list li.on{background:var(--bg2);border-color:var(--line)}
+.r-list .mn{color:var(--mute);font-size:12px;text-align:right;max-width:190px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r-list .tg{font-size:10.5px;font-weight:800;border-radius:5px;padding:2px 7px;white-space:nowrap}
+.tg.h{background:rgba(62,207,142,.16);color:var(--ok)}.tg.m{background:rgba(242,181,68,.16);color:var(--a)}
+.r-why{right:0;bottom:46px;width:300px;padding:16px;z-index:2}
+.r-why .t{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mute);font-weight:700}
+.r-why h4{margin:8px 0 6px;font-size:16px}.r-why p{margin:0;font-size:13px;line-height:1.6;color:var(--ink)}
+.r-when{display:inline-block;margin-top:10px;font-size:12px;color:var(--a);font-weight:700}
+.r-pick{position:absolute;left:0;bottom:0}
+.t-report .stage{min-height:610px}
+.t-report input,.t-report select,.t-report textarea{background:var(--bg2);color:var(--ink);border-color:var(--line)}
+@media(max-width:560px){
+ .t-kits .stage,.t-report .stage{min-height:0}.k-dash,.r-why{width:auto}.r-pick{position:relative;margin-bottom:10px;flex-wrap:wrap}
+ .k-fx code{font-size:11px}.k-out{grid-template-columns:1fr 1fr}.k-out div:first-child{grid-column:1/-1}.k-shots{grid-template-columns:1fr}
+ .r-list{min-height:0}.r-list .mn{max-width:120px}.r-sum b{font-size:22px}
+}
+.k-dash .t .mono,.r-why .t .mono{font-family:inherit;letter-spacing:0}
